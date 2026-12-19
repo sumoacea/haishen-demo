@@ -1,0 +1,1818 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>海申 · 船员与家属服务平台（体验版）</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="description" content="想了解跑船生活？算算首年收支，看看示例岗位，和家人一起体验海申生活福利。"/>
+    <meta property="og:title" content="海申 · 船员与家属服务平台（体验版）"/>
+    <meta property="og:description" content="了解船员职业，体验找船和家庭福利。仅供演示。"/>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f8fa;
+        color: #132f40;
+        font:
+          16px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+        --sea: #007d79;
+        --ink: #102e40;
+        --mut: #607886;
+        --line: #e1e9ee;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+        transition:
+          color 0.18s,
+          background 0.18s,
+          transform 0.18s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+      }
+      button:active {
+        transform: scale(0.98);
+      }
+      button:hover {
+        color: var(--sea);
+      }
+      svg {
+        display: block;
+        flex-shrink: 0;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #e59d3b;
+        outline-offset: 2px;
+      }
+      .wrap {
+        width: min(1184px, 92%);
+        margin: auto;
+      }
+      header {
+        background: #fff;
+        border-bottom: 1px solid #e4ecee;
+      }
+      header .wrap,
+      .row,
+      .flex,
+      nav,
+      .tabs,
+      .tags,
+      .switch {
+        display: flex;
+        align-items: center;
+      }
+      .row,
+      header .wrap {
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .flex {
+        gap: 10px;
+      }
+      .brand {
+        font-size: 25px;
+        font-weight: 850;
+        letter-spacing: 1px;
+        color: #073447;
+      }
+      .brand small {
+        font-size: 12px;
+        letter-spacing: 0;
+        color: var(--sea);
+        background: #e4f6f3;
+        padding: 2px 7px;
+        border-radius: 6px;
+        font-weight: 500;
+        margin-left: 3px;
+      }
+      header .wrap {
+        height: 76px;
+      }
+      nav {
+        gap: 38px;
+        height: 100%;
+      }
+      nav button {
+        height: 100%;
+        font-size: 16px;
+        position: relative;
+        color: #475f6b;
+        font-weight: 500;
+      }
+      nav button.on {
+        color: var(--sea);
+        font-weight: 700;
+      }
+      nav .on:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        border-radius: 9px;
+        width: 24px;
+        height: 4px;
+        background: var(--sea);
+      }
+      nav svg {
+        display: none;
+      }
+      .user {
+        font-weight: 600;
+        background: #f1f6f7;
+        border-radius: 30px;
+        padding: 9px 16px;
+      }
+      main {
+        padding: 26px 0 0;
+      }
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        border-radius: 23px;
+        background: linear-gradient(130deg, #e0f5f4, #b5e5f5);
+        height: 355px;
+      }
+      .art {
+        position: absolute;
+        height: 100%;
+        width: auto;
+        right: 0;
+        bottom: 0;
+        z-index: -2;
+      }
+      .hero:after {
+        position: absolute;
+        content: "";
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(90deg, #e3f6f5 3%, #e2f5f4fa 21%, #dff4f4e0 34%, #dbf4f400 58%);
+      }
+      .intro {
+        padding: 40px 0 0 4%;
+      }
+      .switch {
+        padding: 4px;
+        border-radius: 30px;
+        background: #ffffffa1;
+        width: max-content;
+        gap: 3px;
+      }
+      .switch button {
+        font-size: 14px;
+        padding: 7px 18px;
+        border-radius: 24px;
+        font-weight: 550;
+        color: #446572;
+      }
+      .switch button.on {
+        background: white;
+        color: #007a74;
+        box-shadow: 0 2px 10px #06565e1c;
+        font-weight: 700;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(32px, 3.1vw, 43px);
+        letter-spacing: -1px;
+        line-height: 1.36;
+        font-weight: 800;
+        color: #0c3547;
+        margin: 24px 0 9px;
+      }
+      h1 span,
+      .teal,
+      .link {
+        color: var(--sea);
+      }
+      .intro p {
+        font-size: 16px;
+        color: #456472;
+        margin-bottom: 28px;
+      }
+      .primary,
+      .soft,
+      .outline {
+        border-radius: 12px;
+        background: var(--sea);
+        color: white;
+        font-weight: 600;
+        padding: 12px 22px;
+        min-height: 46px;
+      }
+      .primary:hover {
+        background: #00635f;
+        color: white;
+        box-shadow: 0 4px 12px #073c4726;
+      }
+      .hero .primary {
+        gap: 16px;
+        font-size: 16px;
+        padding: 13px 23px;
+      }
+      .soft,
+      .soft:hover {
+        background: #e5f5f2;
+        color: #00716e;
+      }
+      .outline {
+        background: white;
+        color: var(--ink);
+        border: 1px solid #dbe6e7;
+      }
+      .soft:hover,
+      .outline:hover {
+        background: #d6f1ef;
+      }
+      .quick,
+      .card,
+      .panel {
+        background: white;
+        border: 1px solid #e6edef;
+        border-radius: 18px;
+        box-shadow: 0 3px 10px #113a5103;
+      }
+      .quick {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        margin-top: 18px;
+        padding: 26px 0;
+      }
+      .quick button {
+        gap: 14px;
+        text-align: left;
+        position: relative;
+      }
+      .quick button + button:before {
+        position: absolute;
+        content: "";
+        left: 0;
+        width: 1px;
+        height: 38px;
+        background: var(--line);
+      }
+      .quick b {
+        font-size: 17px;
+        display: block;
+      }
+      .quick small {
+        display: block;
+        font-size: 13px;
+        margin-top: 2px;
+        color: var(--mut);
+      }
+      .tile {
+        border-radius: 16px;
+        width: 52px;
+        height: 52px;
+        background: var(--bg);
+        color: var(--fg);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .quick button:hover .tile {
+        transform: translateY(-3px);
+      }
+      .tile svg {
+        stroke-width: 1.8;
+      }
+      .section {
+        margin: 35px 0 18px;
+      }
+      .section h2,
+      .title {
+        font-size: 25px;
+        letter-spacing: -0.4px;
+      }
+      .muted,
+      small,
+      footer {
+        color: var(--mut);
+        font-size: 14px;
+      }
+      .link {
+        font-weight: 600;
+      }
+      .tabs {
+        gap: 9px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .tabs button {
+        border-radius: 22px;
+        padding: 7px 17px;
+        color: #526877;
+        white-space: nowrap;
+        font-size: 14px;
+      }
+      .tabs .on {
+        color: #fff;
+        background: var(--sea);
+        font-weight: 600;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        overflow: hidden;
+        text-align: left;
+        gap: 0;
+        justify-content: flex-start;
+        position: relative;
+        transition:
+          box-shadow 0.2s,
+          transform 0.2s;
+      }
+      .card:hover {
+        box-shadow: 0 7px 25px #0d384510;
+        transform: translateY(-3px);
+      }
+      .pic {
+        position: relative;
+      }
+      .pic svg {
+        width: 100%;
+        height: auto;
+      }
+      .badge {
+        position: absolute;
+        top: 13px;
+        left: 14px;
+        background: #ffffffec;
+        color: #304754;
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+      .body,
+      .panel {
+        padding: 20px;
+      }
+      .body {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        flex: 1;
+      }
+      .body .row:last-child {
+        margin-top: auto;
+        padding-top: 8px;
+      }
+      h3 {
+        font-size: 18px;
+        line-height: 1.5;
+      }
+      .offer {
+        color: #cc6037;
+        font-size: 16px;
+        font-weight: 650;
+      }
+      .mini {
+        font-size: 13px;
+        padding: 6px 13px;
+        border-radius: 10px;
+        font-weight: 600;
+        background: #e6f6f3;
+        color: #007a73;
+      }
+      footer {
+        text-align: center;
+        padding: 34px 10px;
+        font-size: 13px;
+      }
+      footer button {
+        color: var(--sea);
+        margin: 0 8px;
+      }
+      .subhead {
+        margin: 7px 0 23px;
+      }
+      .subhead h2 {
+        font-size: 29px;
+        margin-bottom: 4px;
+      }
+      .panel {
+        margin-bottom: 18px;
+      }
+      .stack {
+        display: grid;
+        gap: 15px;
+      }
+      .tags {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .tags span,
+      .tag {
+        display: inline-block;
+        border-radius: 7px;
+        font-size: 13px;
+        padding: 4px 10px;
+        color: #09736e;
+        background: #e6f5f2;
+      }
+      .info {
+        border-radius: 12px;
+        padding: 14px;
+        background: #f2f7f8;
+        color: #48636f;
+        font-size: 14px;
+        white-space: pre-line;
+      }
+      .line {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .line:last-child {
+        border: 0;
+      }
+      .stack p {
+        color: #49606d;
+      }
+      .wide {
+        width: 100%;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 550;
+        min-width: 0;
+      }
+      input,
+      select,
+      textarea {
+        padding: 11px 12px;
+        background: white;
+        border: 1px solid #d5e1e6;
+        border-radius: 10px;
+        min-width: 0;
+        width: 100%;
+        font-weight: 400;
+        font-size: 16px;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: 2px solid #65b8b3;
+      }
+      dialog {
+        width: min(510px, 94vw);
+        padding: 0;
+        max-height: 89dvh;
+        border-radius: 22px;
+        border: 0;
+        color: inherit;
+        box-shadow: 0 15px 75px #091e2840;
+      }
+      dialog::backdrop {
+        background: #0d2c4090;
+        backdrop-filter: blur(3px);
+      }
+      .modalTop {
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 3;
+        padding: 20px 24px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .modalTop h2 {
+        font-size: 21px;
+      }
+      .close {
+        background: #eef4f6;
+        border-radius: 50%;
+        width: 33px;
+        height: 33px;
+      }
+      .inside {
+        padding: 22px 24px 26px;
+      }
+      .inside .pic {
+        border-radius: 15px;
+        overflow: hidden;
+      }
+      .result {
+        background: #e4f6f2;
+        border-radius: 15px;
+        padding: 18px;
+        color: #006965;
+      }
+      .result strong {
+        font-size: 29px;
+        display: block;
+      }
+      .result small {
+        display: block;
+      }
+      .result b {
+        font-size: 15px;
+      }
+      .compact {
+        padding: 8px 14px;
+        min-height: 38px;
+        font-size: 14px;
+      }
+      .toast {
+        position: fixed;
+        z-index: 20;
+        bottom: 90px;
+        background: #153945;
+        color: #fff;
+        padding: 11px 20px;
+        border-radius: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: 90%;
+      }
+      .empty {
+        padding: 30px;
+        color: var(--mut);
+        text-align: center;
+        grid-column: 1/-1;
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      .right {
+        margin-left: auto;
+      }
+      .check {
+        display: flex;
+        align-items: center;
+        font-weight: 400;
+        gap: 8px;
+      }
+      .check input {
+        width: 17px;
+        height: 17px;
+        accent-color: var(--sea);
+      }
+      .filters {
+        display: flex;
+        gap: 18px;
+        align-items: end;
+        flex-wrap: wrap;
+      }
+      .filters label {
+        flex: 1;
+        min-width: 145px;
+      }
+      .panel ol {
+        padding-left: 22px;
+      }
+      .gap {
+        margin-top: 18px;
+      }
+      @media (max-width: 1090px) {
+        .quick small {
+          display: none;
+        }
+        .quick button {
+          gap: 9px;
+        }
+        .quick b {
+          font-size: 16px;
+        }
+        nav {
+          gap: 24px;
+        }
+        .art {
+          right: -70px;
+        }
+        .body {
+          padding: 15px;
+        }
+        .grid {
+          gap: 13px;
+        }
+        .hero:after {
+          background: linear-gradient(90deg, #e3f6f5 0%, #e1f5f4fc 31%, #def4f400 63%);
+        }
+      }
+      @media (max-width: 930px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .intro p {
+          font-size: 14px;
+        }
+        .art {
+          right: -105px;
+          height: 90%;
+        }
+        .hero {
+          height: 317px;
+        }
+        .intro {
+          padding-top: 30px;
+        }
+        .switch button {
+          padding: 6px 13px;
+        }
+        .quick button {
+          flex-direction: column;
+        }
+        .hero:after {
+          background: linear-gradient(90deg, #e3f6f5 0%, #e1f5f4fc 39%, #def4f400 68%);
+        }
+        nav {
+          gap: 17px;
+        }
+        .section {
+          flex-wrap: wrap;
+        }
+        .brand small {
+          display: none;
+        }
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          width: 92%;
+        }
+        header .wrap {
+          height: 61px;
+        }
+        .user {
+          font-size: 13px;
+          padding: 7px 12px;
+        }
+        .brand {
+          font-size: 21px;
+        }
+        .brand small {
+          display: inline;
+          font-size: 12px;
+        }
+        .brand svg {
+          width: 33px;
+        }
+        .user svg {
+          width: 17px;
+        }
+        main {
+          padding-top: 15px;
+        }
+        nav {
+          position: fixed;
+          z-index: 6;
+          background: #fff;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          border-top: 1px solid #e1e9ee;
+          gap: 0;
+          height: calc(63px + env(safe-area-inset-bottom));
+          padding-bottom: env(safe-area-inset-bottom);
+          justify-content: space-around;
+        }
+        nav button {
+          flex-direction: column;
+          gap: 2px;
+          font-size: 12px;
+          flex: 1;
+        }
+        nav .on:after {
+          display: none;
+        }
+        nav svg {
+          display: block;
+        }
+        footer {
+          padding-bottom: 100px;
+        }
+        .hero {
+          height: 390px;
+          background: #dff5f5;
+          border-radius: 18px;
+        }
+        .art {
+          height: 62%;
+          right: -5%;
+        }
+        .hero:after {
+          background: linear-gradient(#dff5f5 0%, #dff5f5 38%, #dff5f500 69%);
+        }
+        .intro {
+          padding: 18px 16px 0;
+        }
+        .switch {
+          width: 100%;
+          gap: 0;
+        }
+        .switch button {
+          font-size: 13px;
+          flex: 1;
+          padding: 7px 0;
+        }
+        .intro h1 {
+          font-size: clamp(23px, 6.5vw, 31px);
+          margin: 19px 0 6px;
+          letter-spacing: -0.8px;
+        }
+        .intro p {
+          font-size: 13px;
+          margin-bottom: 14px;
+        }
+        .hero .primary {
+          font-size: 14px;
+          padding: 10px 16px;
+          min-height: 40px;
+          gap: 8px;
+        }
+        .quick {
+          padding: 16px 3px;
+          margin-top: 12px;
+          border-radius: 15px;
+        }
+        .quick b {
+          font-size: 12px;
+          font-weight: 550;
+        }
+        .quick button {
+          gap: 6px;
+        }
+        .quick button + button:before {
+          display: none;
+        }
+        .tile {
+          width: 41px;
+          height: 41px;
+          border-radius: 13px;
+        }
+        .tile svg {
+          width: 23px;
+        }
+        .section {
+          margin: 24px 0 13px;
+          gap: 9px;
+        }
+        .section h2 {
+          font-size: 21px;
+        }
+        .tabs {
+          gap: 6px;
+          width: 100%;
+        }
+        .tabs button {
+          padding: 6px 13px;
+          font-size: 13px;
+          background: #eaf0f3;
+        }
+        .grid {
+          gap: 11px;
+        }
+        .card {
+          border-radius: 14px;
+        }
+        .body {
+          padding: 12px;
+          gap: 5px;
+        }
+        .body h3 {
+          font-size: 15px;
+        }
+        .body .muted {
+          font-size: 12px;
+        }
+        .badge {
+          top: 8px;
+          left: 8px;
+          font-size: 10px;
+          padding: 2px 6px;
+        }
+        .body .row {
+          gap: 4px;
+          flex-wrap: wrap;
+        }
+        .offer {
+          font-size: 13px;
+        }
+        .mini {
+          font-size: 12px;
+          padding: 4px 7px;
+        }
+        .three {
+          grid-template-columns: 1fr;
+        }
+        .three .body {
+          padding: 18px;
+        }
+        .three h3 {
+          font-size: 18px;
+        }
+        .subhead h2 {
+          font-size: 24px;
+        }
+        .subhead {
+          margin: 2px 0 17px;
+        }
+        .panel {
+          padding: 15px;
+        }
+        .filters {
+          gap: 10px;
+        }
+        .filters label {
+          min-width: 120px;
+        }
+        .modalTop,
+        .inside {
+          padding: 16px;
+        }
+        .modalTop h2 {
+          font-size: 19px;
+        }
+        .inside {
+          padding-bottom: 22px;
+        }
+        .section .muted {
+          font-size: 12px;
+        }
+        .row {
+          gap: 8px;
+        }
+        .link {
+          font-size: 13px;
+        }
+      }
+      @media (min-width: 480px) and (max-width: 760px) {
+        .art {
+          height: 70%;
+        }
+        .hero:after {
+          background: linear-gradient(#dff5f5 0%, #dff5f5ee 31%, #dff5f500 65%);
+        }
+      }
+      @media (max-width: 370px) {
+        .quick b {
+          font-size: 12px;
+        }
+        .intro p {
+          font-size: 12px;
+        }
+        .hero {
+          height: 365px;
+        }
+        .body {
+          padding: 9px;
+        }
+        .brand small {
+          display: none;
+        }
+      }
+      @media (min-width: 761px) {
+        .art {
+          mask-image: linear-gradient(90deg, transparent, #000 22%);
+        }
+      }
+      @media (min-width: 761px) and (max-width: 930px) {
+        .art {
+          height: 100%;
+        }
+      }
+      @media (max-width: 370px) {
+        .art {
+          height: 55%;
+          right: -6%;
+        }
+      }
+      @media (min-width: 600px) and (max-width: 760px) {
+        .art {
+          height: 72%;
+          mask-image: linear-gradient(90deg, transparent, #000 19%);
+        }
+      }
+      .panel,
+      .inside {
+        overflow-wrap: anywhere;
+      }
+      .row > button:not(.card) {
+        flex-shrink: 0;
+      }
+      .row:has(.filters) {
+        flex-wrap: wrap;
+      }
+      @media (max-width: 480px) {
+        .section .tabs {
+          flex-wrap: wrap;
+        }
+        .tabs button {
+          padding: 5px 10px;
+          font-size: 12px;
+        }
+        .user {
+          max-width: 150px;
+        }
+        .row:has(> .outline.compact) small {
+          font-size: 12px;
+        }
+      }
+    select {appearance:none; padding-right:34px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%23375963' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+      @media (max-width:760px) { .switch button,.intro p,.tabs button,.hero .primary,.user{font-size:14px} .tabs button{padding:5px 9px} }
+      @media (max-width:380px) { .intro p{font-size:13px} .quick b{font-size:12px} }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <button class="brand" data-go="home">
+          <svg width="41" height="42" viewBox="0 0 42 42" aria-hidden="true">
+            <path fill="#008984" d="M22 2Q9 13 5 27Q14 23 22 26Z" />
+            <path fill="#fab264" d="M25 9L37 26L25 23Z" />
+            <path fill="#0e485c" d="M1 30C17 19 23 38 41 26C30 44 13 28 1 34Z" />
+            <path fill="#009a95" d="M6 37Q13 33 21 36T35 35Q28 42 19 39T6 37" /></svg
+          >海申<small>体验版</small>
+        </button>
+        <nav></nav>
+        <button class="user" data-go="me"></button>
+      </div>
+    </header>
+    <main class="wrap" id="app"></main>
+    <footer>
+      演示数据 · 仅保存在本机 · 无真实交易 <button data-do="partner">商家入驻</button
+      ><button data-do="about">体验说明</button>
+    </footer>
+    <dialog id="box" aria-labelledby="boxTitle"></dialog>
+    <script>
+      const icons = {
+        ArrowRight: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+        CircleUserRound:
+          '<path d="M17.925 20.056a6 6 0 0 0-11.851.001"/><circle cx="12" cy="11" r="4"/><circle cx="12" cy="12" r="10"/>',
+        Compass:
+          '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>',
+        GraduationCap:
+          '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+        Ship: '<path d="M12 2v2"/><path d="M12 9.189V13"/><path d="M19 12V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 19A11.6 11.6 0 0 0 21 13l-8.188-3.639a2 2 0 0 0-1.624 0L3 13.001a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+        MessagesSquare:
+          '<path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/>',
+        Ticket:
+          '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
+        X: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+        House:
+          '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+        BookOpen:
+          '<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',
+        Gift: '<path d="M12 7v14"/><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"/><rect x="3" y="7" width="18" height="4" rx="1"/>',
+        UsersRound:
+          '<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>',
+      };
+      const icon = (s, n = 20) =>
+        `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[s]}</svg>`;
+
+      function ocean() {
+        let cargo = "",
+          sea = "",
+          windows = "";
+        const colors = ["#176077", "#e27846", "#168481", "#ffb051", "#ba5236", "#267697", "#f3dfb1"];
+        for (let j = 0; j < 4; j++)
+          for (let i = 0; i < 8; i++) {
+            if ((j === 3 && [0, 3, 6, 7].includes(i)) || (j === 2 && i === 7)) continue;
+            let x = 410 + i * 28,
+              y = 217 - j * 16;
+            cargo +=
+              '<g transform="translate(' +
+              x +
+              " " +
+              y +
+              ')"><rect width="27" height="15" rx="1" fill="' +
+              colors[(j * 5 + i * 4 + Math.floor(i / 2) + j * i) % 7] +
+              '"/><path d="M3 2v11m4-11v11m4-11v11m4-11v11m4-11v11m4-11v11" stroke="#163446" opacity=".23" stroke-width="2"/><path d="M0 1h27" stroke="white" opacity=".43"/></g>';
+          }
+        for (let y = 0; y < 3; y++)
+          for (let x = 0; x < 6; x++)
+            windows +=
+              '<rect x="' +
+              (356 + x * 7) +
+              '" y="' +
+              (172 + y * 14) +
+              '" width="4" height="5" fill="#24617a"/>';
+        for (let i = 0; i < 125; i++)
+          sea +=
+            '<path d="M' +
+            (((i * 179) % 850) - 30) +
+            " " +
+            (245 + ((i * 67) % 110)) +
+            "h" +
+            (((i * 13) % 62) + 2) +
+            '" stroke="' +
+            (i % 4 ? "#fff" : "#16678a") +
+            '" stroke-width="' +
+            ((i % 3) + 1) +
+            '" opacity="' +
+            (0.1 + (i % 5) * 0.085) +
+            '"/>';
+        return `<svg class="art" viewBox="0 0 810 355" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#91d8eb"/><stop offset=".48" stop-color="#c9eeec"/><stop offset=".73" stop-color="#fff0cb"/></linearGradient>
+<linearGradient id="ocean" x2=".3" y2="1"><stop stop-color="#65cbd2"/><stop offset="1" stop-color="#067e9b"/></linearGradient>
+<linearGradient id="hull" x2="1" y2=".15"><stop stop-color="#215776"/><stop offset="1" stop-color="#092e46"/></linearGradient>
+<g id="bird"><path d="M-11 1Q-4-1 0 5Q4-3 12-4" stroke="#2d6578" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+<g id="pine"><path d="M-3 0V-10H-15L-7-23H-12L-4-38H-8L0-55L8-37H5L12-23H7L16-9H3V0Z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H810V355H0Z"/>
+<circle cx="601" cy="119" r="74" fill="#fff8d8" opacity=".27"/><circle cx="601" cy="119" r="57" fill="#ffefb1"/>
+<g fill="#fffcf0" opacity=".81"><path d="M630 83q40-3 49-13q7-12 23-7q18-29 41-19q15-26 43-18q13 2 24 15v42Z"/><path d="M180 122q55-4 69-17q21-19 39-6q33-47 70-12q20-9 29 9q17-6 32 10l76 14Z"/><path d="M514 149l78-4q14-12 26-8q25-23 47 0q16-8 37 13Z"/></g>
+<g fill="none" stroke="#fff" stroke-linecap="round" opacity=".8"><path d="M404 125h65m200-34h54m-21 7h62M309 53h63m-28 6h75m90 92h48"/></g>
+<use href="#bird" transform="translate(481 64) rotate(-9) scale(1.2)"/><use href="#bird" transform="translate(451 79) scale(.72)"/><use href="#bird" transform="translate(518 87) rotate(20) scale(.84)"/><use href="#bird" transform="translate(683 116) scale(.62)"/>
+<path fill="#98c9cd" d="M0 171Q102 84 208 174L282 152L380 205L483 187L566 209L650 183L672 192L743 158L810 140V248H0Z"/>
+<path fill="#66a9b6" d="M0 164L140 123L309 213L396 192L527 231L643 216L732 184L810 174V260H0Z"/>
+<path fill="#317f94" d="M0 186L108 172L192 209L247 191L344 242L0 254ZM634 243Q703 193 739 201L810 166V246Z"/>
+<path fill="url(#ocean)" d="M0 242H810V355H0Z"/>${sea}
+<g transform="translate(730 215)">
+<path fill="#fff8dd" d="M-13 0L-8-73H9L16 0Z"/><path fill="#dc6241" d="M-10-54H11L13-35H-11ZM-13-16H14L16 0H-13Z"/>
+<path fill="#274e5c" opacity=".2" d="M1-70H9L16 0H5Z"/><path d="M-12-73H12V-78H-12ZM-10-92L0-101L10-92Z" fill="#15445c"/>
+<rect x="-8" y="-91" width="16" height="13" fill="#ffcf66" stroke="#17475e" stroke-width="2"/><path d="M0-98v-9m0 18v10m-14 3v-6h28v6" stroke="#17475e" fill="none"/>
+<path fill="#fff6df" d="M12-17H45V2H12Z"/><path fill="#d76443" d="M9-15l8-11h21l11 11Z"/><path d="M18-9h6v9h-6zm12 0h5v5h-5z" fill="#17495e"/></g>
+<g fill="#256d68"><use href="#pine" transform="translate(788 215) scale(.9)"/><use href="#pine" transform="translate(806 213) scale(1.4)"/><use href="#pine" transform="translate(712 218) scale(.55)"/></g>
+<path fill="#256576" d="M666 234l32-21l33-5l41 5l38-17v49H656Z"/><path fill="#15465b" d="M681 246l50-21l37 3l42-18v36Z"/>
+<path fill="#effbf5" d="M85 278l284-13l-32 17l-148 8l102-12Z"/><path fill="#075373" opacity=".53" d="M272 278L637 270L677 281L575 288L485 292L284 282Z"/>
+<g transform="translate(-16 -4) rotate(-2 487 227)">
+<path stroke="#1d4b5d" stroke-width="2" fill="none" d="M369 161V116m-13 19h27m-22-10h16m11 34v-17m-36 15v-17m-29 74v-38m-11 8h21m319 41v-58m-11 14h22m-17-7h12"/><path fill="#ed7043" d="M369 117l19 4l-19 4Z"/>
+<path d="M315 218V176H334L340 218Z" fill="#e46a43"/><path fill="#153d53" d="M314 175h21v10h-21z"/>
+<path fill="#fff6d9" d="M338 230V203H351V159H399V211H407V230Z"/><path fill="#afd0d4" d="M351 161H363V229H338V203H351Z"/>${windows}
+<path d="M346 151h58v13h-58z" fill="#fffce7"/><path fill="#153d53" d="M349 154h51v6h-51z"/><path stroke="#fff" stroke-width="2" d="M356 154v6m8-6v6m8-6v6m8-6v6m8-6v6"/>
+<path d="M346 150h59m-56 16h54m-54 14h54m-54 14h54m-54 14h54" stroke="#628d99" stroke-width="2"/>
+${cargo}
+<path d="M291 215H353V225H611L633 207H692L674 229L645 275H319L312 253L297 249Z" fill="url(#hull)"/>
+<path fill="#d85e38" d="M315 260Q502 276 653 261L645 276H319Z"/><path fill="#fc9757" d="M315 260Q502 273 653 260L651 264Q494 279 316 264Z"/>
+<path d="M301 224H350M355 231H610L637 213H681" stroke="#e8e7d5" fill="none" stroke-width="2"/><path d="M616 242h19m-24 5h12" stroke="#e3ede4" stroke-width="3"/>
+<g fill="#ffdf92"><circle cx="328" cy="237" r="3"/><circle cx="341" cy="237" r="3"/><circle cx="354" cy="237" r="3"/><circle cx="658" cy="222" r="4"/></g></g>
+<path fill="#eafaef" d="M225 285L288 274L310 278L372 276L440 282L328 281ZM510 279L607 271L626 262L621 268L641 260L638 269L665 265L646 273L691 276Z"/>
+<path d="M140 309Q389 283 462 296M492 301l144-17M380 329l142-16m-20 26l94-13" stroke="#9ee5df" stroke-width="3" fill="none"/>
+<path fill="#17455c" d="M607 355L640 335L670 335L712 308L736 310L758 285L810 265V355Z"/>
+<g fill="#115865"><use href="#pine" x="773" y="326"/><use href="#pine" transform="translate(800 320) scale(1.6)"/><use href="#pine" transform="translate(748 328) scale(.7)"/></g>
+<path fill="#28756c" d="M637 355L691 328L712 331L724 318L747 323L767 301L797 300L810 284V355Z"/><path fill="#103c4c" d="M690 355L734 337L751 340L776 322L810 309V355Z"/>
+</svg>`;
+      }
+
+      const services = [
+        [
+          "面部舒缓护理",
+          "美容护理",
+          "家属可享",
+          "体验价 ¥69",
+          "洁面与基础保湿 · 45 分钟",
+          "限首次到店，预约时可选择本人或家人。",
+          "beauty",
+        ],
+        [
+          "家庭日常保洁",
+          "居家服务",
+          "家庭共享",
+          "立减 ¥50",
+          "厨房、客厅与卧室 · 2 小时",
+          "示例订单满 150 元可用，不含高空及深度清洁。",
+          "home",
+        ],
+        [
+          "靠岸理发套餐",
+          "理发洗浴",
+          "船员专享",
+          "体验价 ¥29",
+          "洗发、剪发与造型",
+          "限在职或休假船员本人到店，需提前一天预约。",
+          "hair",
+        ],
+        [
+          "海上护肤随行包",
+          "护肤补给",
+          "新人可领",
+          "首份 ¥19",
+          "洁面、保湿霜与润唇膏",
+          "出航前寄到家，示例套装不含运费。",
+          "kit",
+        ],
+        [
+          "同城单身见面会",
+          "婚恋交友",
+          "仅限成人",
+          "免报名费",
+          "小组交流与咖啡茶歇",
+          "仅限年满 18 岁的单身用户自愿报名。双方同意后再交换联系方式。",
+          "love",
+        ],
+        [
+          "靠岸洗浴休息券",
+          "理发洗浴",
+          "家庭共享",
+          "两人同行减 ¥40",
+          "洗浴与休息区 · 双人",
+          "示例仅含基础洗浴与休息，不含餐饮。",
+          "bath",
+        ],
+        [
+          "家属彩妆体验课",
+          "美容护理",
+          "家属可享",
+          "免费体验",
+          "日常妆容与工具使用",
+          "一次小班体验，课程不要求购买产品。",
+          "beauty",
+        ],
+        [
+          "出海前家电清洗",
+          "居家服务",
+          "家庭共享",
+          "立减 ¥30",
+          "壁挂式空调清洗 · 1 台",
+          "限普通壁挂机，不含拆装、维修及高空作业。",
+          "home",
+        ],
+      ];
+      function picture(i) {
+        let [a, b, c] = [
+          ["#f8e4d8", "#cf8066", "#8e5047"],
+          ["#d8eeeb", "#4c9c91", "#196861"],
+          ["#dbe9f7", "#467da9", "#204865"],
+          ["#f8eacb", "#c78b38", "#705333"],
+          ["#ffe2df", "#cb7070", "#9a5154"],
+          ["#e4e5fb", "#7772b9", "#444c89"],
+        ][i % 6];
+        let type = services[i][6],
+          art = {
+            beauty:
+              '<g fill="#fff7ef"><path d="M112 58Q111 44 130 44H159Q172 44 172 58V133H112Z"/><rect x="172" y="83" width="71" height="50" rx="11"/></g><path d="M128 44V21H156V44M173 91V72H242V91" fill="' +
+              b +
+              '"/><rect x="121" y="65" width="42" height="43" rx="4" fill="' +
+              a +
+              '"/><path d="M130 83h24m-18 6h12m48 23h24" stroke="' +
+              c +
+              '" stroke-width="2"/>',
+            home:
+              '<path d="M228 135V32m-21 20l10-30h23l10 30" fill="#fffbde" stroke="' +
+              c +
+              '" stroke-width="3"/><rect x="65" y="52" width="143" height="71" rx="17" fill="' +
+              b +
+              '"/><rect x="55" y="90" width="165" height="39" rx="10" fill="' +
+              c +
+              '"/><rect x="71" y="89" width="132" height="23" rx="9" fill="#a3d5c8"/><rect x="93" y="56" width="37" height="35" rx="6" transform="rotate(14 109 68)" fill="#fff4d7"/><path d="M77 126v12m121-12v12" stroke="' +
+              c +
+              '" stroke-width="6"/>',
+            hair:
+              '<g transform="translate(28 0) rotate(12 176 80)"><rect x="155" y="25" width="39" height="109" rx="19" fill="' +
+              c +
+              '"/><rect x="159" y="43" width="31" height="73" fill="white"/><path fill="#e27758" d="M159 64l31-21v15l-31 21zm0 31l31-21v15l-31 21Z"/><path stroke="#fff" d="M166 47v64" stroke-width="5" opacity=".6"/></g><g fill="none" stroke="' +
+              c +
+              '" stroke-width="6"><circle cx="75" cy="101" r="13"/><circle cx="114" cy="114" r="13"/><path d="M84 92l65-51m-34 60L96 23"/></g>',
+            kit:
+              '<rect x="73" y="72" width="147" height="56" rx="14" fill="' +
+              b +
+              '"/><path d="M119 73v-9q0-8 8-8h33q8 0 8 8v9" stroke="' +
+              c +
+              '" stroke-width="5" fill="none"/><path d="M82 86h130" stroke="#ffebbd" stroke-width="3"/><path d="M151 35h45l-5 91h-35Z" fill="#fefcf3"/><path d="M156 118h35v14h-35zM204 29h24v19h-24z" fill="' +
+              c +
+              '"/><rect x="198" y="46" width="36" height="85" rx="8" fill="#548d82"/><circle cx="173" cy="75" r="11" fill="#efb965"/>',
+            love:
+              '<path d="M156 127L98 71C65 30 130 1 156 47C185 1 243 34 212 71Z" fill="' +
+              b +
+              '"/><path d="M55 109q34-20 85 2t99 2" stroke="white" stroke-width="5" fill="none"/>',
+            bath:
+              '<path d="M60 77h179q-2 55-55 55h-72q-44 0-52-55Z" fill="' +
+              b +
+              '"/><g fill="white"><circle cx="95" cy="68" r="22"/><circle cx="138" cy="61" r="32"/><circle cx="178" cy="60" r="22"/><circle cx="210" cy="67" r="15"/><rect x="52" y="72" width="195" height="11" rx="5"/></g>',
+          }[type];
+        return `<div class="pic"><svg viewBox="0 0 300 156" aria-hidden="true"><rect width="300" height="156" fill="${a}"/><circle cx="162" cy="113" r="99" fill="white" opacity=".32"/><circle cx="251" cy="27" r="15" fill="white" opacity=".4"/><path d="M0 130Q110 105 300 115V156H0Z" fill="${b}" opacity=".25"/><ellipse cx="157" cy="132" rx="105" ry="7" fill="${c}" opacity=".15"/><g transform="translate(50 129) rotate(-22)" fill="${b}" opacity=".7"><path d="M0 0Q-33-48-11-77Q6-47 0 0M0 0Q0-53 34-57Q33-20 0 0M0 0Q-50-6-40-36Q-18-31 0 0"/></g>${art}<path d="M261 54l3 10 9 3-9 3-3 10-3-10-10-3 10-3Z" fill="white"/></svg><span class="badge">${services[i][2]}</span></div>`;
+      }
+      const $ = (s) => document.querySelector(s),
+        app = $("#app"),
+        box = $("#box"),
+        esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+      let state = {
+          role: 0,
+          items: [],
+          name: "",
+          city: "",
+          interest: "",
+          calc: [10000, 8, 8000, 4500, 18000],
+        },
+        persist = true;
+      try {
+        Object.assign(state, JSON.parse(localStorage.getItem("haishen-v1") || "{}"));
+      } catch {
+        persist = false;
+      }
+      function save() {
+        try {
+          localStorage.setItem("haishen-v1", JSON.stringify(state));
+        } catch {
+          persist = false;
+        }
+      }
+      let route = "home",
+        filter = state.role === 2 ? "家属可享" : "全部",
+        jobFilter = ["不限", "不限", "不限"];
+      const routes = {
+        home: ["首页", "House"],
+        learn: ["入行学习", "BookOpen"],
+        jobs: ["找船工作", "Ship"],
+        life: ["生活福利", "Gift"],
+        club: ["船友圈", "UsersRound"],
+      };
+      const roles = ["先了解一下", "我是船员", "我是家属"],
+        hero = [
+          ["跑船第一年，", "能赚多少？", "扣掉培训费和日常开销，看看能剩多少钱。", "算算第一年收支", "calc"],
+          ["下一条船，", "去哪里？", "看看哪些船在招人，按职务、船型和时间筛选。", "帮我找船", "jobs"],
+          ["家里的事，", "一起照应。", "美容护理、上门保洁，家属也能直接领。", "看看家庭福利", "family"],
+        ];
+      const shortcuts = [
+        ["Compass", "入行指南", "了解跑船流程", "guide", "#e0f5f1", "#00877a"],
+        ["GraduationCap", "学习培训", "选方向看课程", "learn", "#e6f0ff", "#3679cd"],
+        ["Ship", "找船工作", "匹配上船时间", "jobs", "#ffefdd", "#db7828"],
+        ["MessagesSquare", "船友圈", "结识同城船友", "club", "#efedff", "#7465c2"],
+        ["Ticket", "我的福利", "查看已领权益", "me", "#ffebeb", "#d36161"],
+      ];
+      const btn = (text, key, cls = "primary", arrow = false) =>
+        `<button class="${cls}" data-do="${key}">${text}</button>`;
+      function nav() {
+        $("nav").innerHTML = Object.entries(routes)
+          .map(
+            ([k, v]) =>
+              `<button class="${route === k ? "on" : ""}" data-go="${k}">${icon(v[1], 22)}${v[0]}</button>`,
+          )
+          .join("");
+        $(".user").innerHTML = icon("CircleUserRound", 19) + esc(state.name || "我的海申");
+      }
+      function head(t, d) {
+        return '<div class="subhead"><h2>' + t + '</h2><p class="muted">' + d + "</p></div>";
+      }
+      function home() {
+        let h = hero[state.role];
+        return (
+          `<section class="hero">${ocean()}<div class="intro"><div class="switch">${roles.map((r, i) => btn(r, "role" + i, state.role === i ? "on" : "")).join("")}</div><h1>${h[0]}<span>${h[1]}</span></h1><p>${h[2]}</p>${btn(h[3], h[4], "primary", true)}</div></section>
+<section class="quick">${shortcuts.map(([ic, t, d, k, b, f]) => btn('<span class="tile" style="--bg:' + b + ";--fg:" + f + '">' + icon(ic, 29) + "</span><span><b>" + t + "</b><small>" + d + "</small></span>", k, "")).join("")}</section>` +
+          life()
+        );
+      }
+      function life() {
+        let cats = ["全部", "家属可享", ...new Set(services.map((v) => v[1]))];
+        return (
+          (route === "life"
+            ? head("生活福利", "为自己或家人选一份福利。所有权益均为模拟，无法到店核销。")
+            : "") +
+          `
+<div class="section row"><div class="flex"><h2>${route === "life" ? "全部权益" : "船员与家属福利"}</h2><span class="muted">演示权益</span></div><div class="tabs">${cats.map((t, i) => btn(t, "cat" + i, filter === t ? "on" : "")).join("")}</div></div>
+<div class="grid">${services.map(([t, k, a, o, d], i) => (filter === "全部" || filter === k || (filter === "家属可享" && ["家属可享", "家庭共享"].includes(a)) ? `<button class="card" data-do="deal${i}">${picture(i)}<div class="body"><h3>${t}</h3><p class="muted">${d}</p><div class="row"><span class="offer">${o}</span><span class="mini">${has("deal" + i) ? "已领取" : "看福利"}</span></div></div></button>` : "")).join("")}</div>
+<div class="row panel gap"><div><h3>为船员家庭提供服务</h3><small>生活商家、培训机构、船东与协会合作意向</small></div>${btn("申请入驻", "partner", "outline compact")}</div>`
+        );
+      }
+      const has = (k) => state.items.some((q) => q.id === k);
+      function modal(t, content) {
+        box.innerHTML =
+          '<div class="row modalTop"><h2 id="boxTitle">' +
+          t +
+          "</h2>" +
+          btn(icon("X"), "close", "close") +
+          '</div><div class="inside stack">' +
+          content +
+          "</div>";
+        box.querySelector(".close").setAttribute("aria-label", "关闭");
+        if (!box.open) box.showModal();
+        box.scrollTop = 0;
+      }
+      function go(k) {
+        box.close();
+        route = k;
+        filter = k === "life" && state.role === 2 ? "家属可享" : "全部";
+        render();
+        scrollTo(0, 0);
+      }
+      function render() {
+        nav();
+        app.innerHTML = { home, life, learn, jobs, club, me }[route]();
+      }
+      const info = (t) => '<div class="info">' + t + "</div>",
+        opts = (a, v) =>
+          a.map((x) => "<option " + (x === v ? "selected" : "") + ">" + x + "</option>").join("");
+      const select = (label, n, a, v) =>
+        "<label>" + label + '<select name="' + n + '">' + opts(a, v) + "</select></label>";
+      const form = (key, body, title) =>
+        '<form class="stack" id="' +
+        key +
+        '">' +
+        body +
+        '<button type="submit" class="primary wide">' +
+        title +
+        "</button></form>";
+      function calc() {
+        modal(
+          "第一年收支测算",
+          `<small>从开始准备算起的 12 个月。预填数字仅演示算法，请按实际情况修改。</small><form id="numbers" class="stack"><div class="pair">${["在船月到手收入（元）", "首年有薪月数", "培训及考试费（元）", "交通及其他费用（元）", "全年个人与家庭开支（元）"].map((n, i) => "<label " + (i === 4 ? 'style="grid-column:1/-1"' : "") + ">" + n + '<input required type="number" name="n' + i + '" min="0" max="' + (i === 1 ? 12 : 99999999) + '" step="' + (i === 1 ? 0.5 : 1) + '" value="' + state.calc[i] + '"></label>').join("")}</div><div class="result" id="net"></div><button class="primary">保存测算到我的海申</button></form>` +
+            btn("先看看入行步骤", "guide", "link", true),
+        );
+        $("#numbers").oninput = measure;
+        measure();
+      }
+      function measure() {
+        let f = $("#numbers"),
+          [a, b, c, d, e] = [...new FormData(f).values()].map(Number),
+          money = (n) => n.toLocaleString("zh-CN");
+        $("#net").innerHTML = f.checkValidity()
+          ? "<b>预计首年" +
+            (a * b >= c + d + e ? "结余" : "缺口") +
+            "</b><strong>¥ " +
+            money(Math.abs(a * b - c - d - e)) +
+            "</strong><small>有薪收入 " +
+            money(a * b) +
+            " 元 − 总开支 " +
+            money(c + d + e) +
+            " 元</small><small>少上船 1 个月，收入将减少 " +
+            money(b >= 1 ? a : a * b) +
+            " 元。</small>"
+          : "请填完整，有薪月数在 0 至 12 之间。";
+      }
+
+      const paths = [
+        [
+          "零基础了解跑船",
+          "还在观望",
+          "先看看工作环境和休假安排，再和家人一起算账。",
+          "了解甲板与轮机的分工|询问每次离家时长、通信与休假|对照家庭开支做第一年预算",
+        ],
+        [
+          "甲板方向 · 水手",
+          "想报考",
+          "了解甲板值班、靠离泊协作和船舶维护。",
+          "认识甲板日常工作|了解安全训练、值班与实操|核实培训费、考试费及见习安排",
+        ],
+        [
+          "轮机方向 · 机工",
+          "想学习",
+          "了解机舱环境、机械设备与日常维护。",
+          "了解机舱噪声和轮班方式|了解机械基础和设备巡检|核实上船实习与后续学习安排",
+        ],
+      ];
+      const guideSteps = [
+        ["了解真实生活", "先问一位在船的人，每天工作多久、多久能回家、在船能否和家人联系。"],
+        ["比较岗位", "把甲板、轮机的工作环境和自己的兴趣、身体状况放在一起考虑。"],
+        [
+          "先核实，再付费",
+          "向当地海事部门及培训机构核对报考条件、体检要求和机构资质。索取费用明细与退费条款。",
+        ],
+        ["核对第一份工作", "确认用人单位、船型、合同期、薪资口径、见习安排与上船时间。"],
+      ];
+      function guide() {
+        modal(
+          "第一次了解跑船",
+          guideSteps
+            .map(([a, b], i) => "<div><h3>" + (i + 1) + ". " + a + "</h3><p>" + b + "</p></div>")
+            .join("") +
+            btn("看看学习方向", "learn") +
+            btn("算一笔家庭账", "calc", "link"),
+        );
+      }
+      const cards = (arr, pfx, action) =>
+        '<div class="grid three">' +
+        arr
+          .map(
+            ([t, k, d], i) =>
+              `<button class="card" data-do="${pfx + i}"><div class="body"><div><span class="tag">${k}</span></div><h3>${t}</h3><p class="muted">${d}</p><div class="row teal"><b>${has(pfx + i) ? "已保存" : action}</b></div></div></button>`,
+          )
+          .join("") +
+        "</div>";
+      function learn() {
+        return (
+          head("入行学习", "还在观望也可以看，先了解工作与家庭生活会有哪些变化。") +
+          '<div class="panel row"><div><h3>第一次了解跑船</h3><small>入行前需要问清的四件事</small></div>' +
+          btn("看指南", "guide", "soft compact") +
+          "</div>" +
+          cards(paths, "path", "查看学习清单") +
+          '<div class="panel gap row"><div><h3>第一年能剩多少钱？</h3><small>试着调整在船时间和各项费用</small></div>' +
+          btn("算一算", "calc", "primary compact") +
+          "</div>"
+        );
+      }
+      const positions = [
+        ["水手", "散货船", 14, "青岛", "沿海航线", "8,000–10,000", "示例船东 A", "有散货船值班经历"],
+        ["机工", "集装箱船", 30, "大连", "东南亚航线", "10,000–13,000", "示例船管 B", "熟悉机舱巡检"],
+        ["二副", "散货船", 7, "烟台", "远洋航线", "23,000–28,000", "示例船东 C", "有同类船型二副经历"],
+        ["水手", "集装箱船", 45, "宁波", "沿海航线", "9,000–11,000", "示例船东 D", "有甲板工作经历"],
+        ["机工", "散货船", 15, "日照", "沿海航线", "8,500–10,500", "示例船管 E", "熟悉机舱值班"],
+        ["三副", "集装箱船", 60, "上海", "远洋航线", "16,000–21,000", "示例船东 F", "有航行值班经历"],
+      ];
+      function jobFields() {
+        return `${select("期望职务", "post", ["不限", ...new Set(positions.map((a) => a[0]))], jobFilter[0])}${select("船型", "ship", ["不限", "散货船", "集装箱船"], jobFilter[1])}${select("最早可出发", "days", ["不限", "7 天后", "14 天后", "30 天后", "45 天后", "60 天后"], jobFilter[2])}`;
+      }
+      function jobs() {
+        return (
+          head("找船工作", "按职务、船型和可出发时间初筛。以下岗位和薪酬均为虚构示例，未核验任职资格。") +
+          `<section class="panel filters" id="filter">${jobFields()}${btn("重置", "reset", "outline")}</section><section id="matches">${matches()}</section>`
+        );
+      }
+      function matches() {
+        let [post, ship, days] = jobFilter;
+        let list = positions
+          .map((j, i) => [...j, i])
+          .filter(
+            ([p, s, d]) =>
+              (post === "不限" || post === p) &&
+              (ship === "不限" || ship === s) &&
+              d >= (parseInt(days) || 0),
+          )
+          .sort((a, b) => a[2] - b[2]);
+        return (
+          '<div class="row"><h3>符合条件的示例岗位 · ' +
+          list.length +
+          "</h3>" +
+          btn("保存求职意向", "wish", "link") +
+          '</div><div class="grid three gap">' +
+          (list
+            .map(
+              ([p, s, d, port, line, pay, co, req, i]) =>
+                `<button class="card" data-do="job${i}"><div class="body"><div class="flex teal">${icon("Ship")} ${s} · ${line}</div><h3>${p} · ${port}上船</h3><b class="offer">¥ ${pay} / 月</b><p class="muted">${co} · ${d} 天后上船</p><div class="row"><small>${req}</small><span class="mini">${has("job" + i) ? "已保存" : "看详情"}</span></div></div></button>`,
+            )
+            .join("") || '<div class="empty">暂时没有合适的岗位，可以放宽条件，或先保存意向。</div>') +
+          "</div>"
+        );
+      }
+      const groups = [
+        [
+          "新手问答局",
+          "观望也能参加",
+          "和跑过船的人聊聊作息、工资和培训。",
+          "线上分享 · 准备一个最想问的问题，听听不同岗位的答案。",
+        ],
+        [
+          "家属互助小组",
+          "家属交流",
+          "讨论长期分隔两地时的沟通、育儿和日常照应。",
+          "线上交流 · 分享一家人如何安排休假和在船期间的家务。",
+        ],
+        [
+          "靠岸咖啡局",
+          "船友见面",
+          "休假中的船友在同一个城市坐下来聊聊。",
+          "青岛 · 线下小组交流，聊航线经验和下次上船计划。",
+        ],
+      ];
+      function club() {
+        return (
+          head("船友圈", "先找到有共同话题的人。活动为模拟，当前仅能收藏意向。") +
+          cards(groups, "group", "查看活动") +
+          '<div class="row panel gap"><div><h3>同城单身见面会</h3><small>仅限年满 18 岁的单身用户</small></div>' +
+          btn("了解活动", "deal4", "soft compact") +
+          "</div>"
+        );
+      }
+      function me() {
+        return (
+          head("我的海申", "本机体验档案 · 仅在当前浏览器保存") +
+          '<div class="panel row"><div><h3>' +
+          esc(state.name || "访客") +
+          '</h3><p class="muted">' +
+          esc([roles[state.role], state.city, state.interest].filter(Boolean).join(" · ")) +
+          "</p></div>" +
+          btn(state.name ? "编辑档案" : "体验注册", "profile", "primary compact") +
+          "</div>" +
+          [
+            ["我的福利", true],
+            ["学习、求职与其他意向", false],
+          ]
+            .map(([title, deals]) => {
+              let items = state.items.filter((x) => x.id.startsWith("deal") === deals);
+              return (
+                '<section class="panel"><div class="row"><h3>' +
+                title +
+                " · " +
+                items.length +
+                "</h3>" +
+                btn(deals ? "逛福利" : "看学习", "" + (deals ? "life" : "learn"), "link", true) +
+                "</div>" +
+                (items
+                  .map(
+                    (q) =>
+                      '<div class="row line"><div><b>' +
+                      esc(q.name) +
+                      '</b><p class="muted">' +
+                      esc(q.memo) +
+                      "</p></div>" +
+                      btn("查看", q.id, "soft compact") +
+                      "</div>",
+                  )
+                  .join("") || '<div class="empty">暂时没有记录</div>') +
+                "</section>"
+              );
+            })
+            .join("") +
+          info("仅用于试用。没有创建线上账号，也不会转发你的资料。")
+        );
+      }
+      function profile() {
+        modal(
+          "我的体验档案",
+          form(
+            "profile",
+            '<small>可以只用昵称，不需要手机号或船员证。</small><label>昵称<input name="name" required maxlength="8" placeholder="怎么称呼你" value="' +
+              esc(state.name) +
+              '"></label>' +
+              select("当前身份", "role", roles, roles[state.role]) +
+              '<label>常住城市（选填）<input name="city" maxlength="12" value="' +
+              esc(state.city) +
+              '" placeholder="例如 烟台"></label>' +
+              select(
+                "最想了解",
+                "interest",
+                ["先随便看看", "报考和培训", "船上生活", "找船工作", "家属服务", "船友交友"],
+                state.interest,
+              ) +
+              info("资料仅保存在这个浏览器里。"),
+            "保存体验档案",
+          ),
+        );
+      }
+      function record(id, name, memo) {
+        state.items = state.items.filter((q) => q.id !== id);
+        state.items.unshift({ id, name, memo });
+        save();
+        render();
+        modal(
+          persist ? "已存到我的海申" : "已暂存到当前页面",
+          '<div class="result"><h3>' +
+            esc(name) +
+            "</h3>" +
+            esc(memo) +
+            "</div>" +
+            info(
+              (persist ? "仅在本机可见。" : "浏览器未启用存储，刷新后会丢失。") +
+                "体验版未向外提交，不能实际使用或核销。",
+            ) +
+            (!state.name ? btn("用昵称建一份档案", "profile") : "") +
+            btn("查看我的记录", "me", "soft") +
+            btn("继续浏览", "close", "link"),
+        );
+      }
+      function detail(key, i) {
+        let q = state.items.find((x) => x.id === key),
+          saved = q ? info("已保存 · " + esc(q.memo)) : "";
+        if (key.startsWith("deal")) {
+          let [t, k, a, o, d, r] = services[i],
+            adult = i === 4;
+          modal(
+            t,
+            picture(i) +
+              '<h3 class="offer">' +
+              o +
+              "</h3><p>" +
+              d +
+              "</p>" +
+              info(r + "\n演示权益，未接入真实商家，不可核销。") +
+              saved +
+              (q
+                ? btn("在我的福利中查看", "me", "soft")
+                : form(
+                    "redeem",
+                    '<input type="hidden" name="idx" value="' +
+                      i +
+                      '">' +
+                      select(
+                        "谁来使用",
+                        "who",
+                        ["家庭共享", "家属可享"].includes(a) ? ["本人", "家人"] : ["本人"],
+                        state.role === 2 ? "家人" : "本人",
+                      ) +
+                      (adult
+                        ? '<label class="check"><input required type="checkbox">我已年满 18 岁，单身且自愿参加</label>'
+                        : "") +
+                      (i === 2
+                        ? '<label class="check"><input required type="checkbox">我是符合条件的船员</label>'
+                        : ""),
+                    adult ? "模拟报名" : "模拟领取",
+                  )),
+          );
+        } else if (key.startsWith("job")) {
+          let [p, s, d, port, line, pay, co, req] = positions[i];
+          modal(
+            p + " · " + s,
+            '<h3 class="offer">¥ ' +
+              pay +
+              " / 月</h3><p>" +
+              co +
+              " · " +
+              line +
+              "</p><p>" +
+              port +
+              "上船，预计 " +
+              d +
+              " 天后出发</p>" +
+              info(req + "。实际证书、资历和合同条件需由招聘方核验。此岗位为模拟。") +
+              saved +
+              btn(q ? "查看已存意向" : "我有兴趣，保存岗位", q ? "me" : "put" + key),
+          );
+        } else {
+          let isPath = key.startsWith("path"),
+            [t, k, d, r] = (isPath ? paths : groups)[i];
+          modal(
+            t,
+            "<p>" +
+              d +
+              "</p>" +
+              r
+                .split("|")
+                .map((v, j) => '<div class="flex">' + icon(isPath ? "BookOpen" : "UsersRound") + v + "</div>")
+                .join("") +
+              info(isPath ? "仅提供学习方向，未开通真实报班。" : "演示活动，不会公开身份或发出报名信息。") +
+              saved +
+              btn(q ? "看已存记录" : isPath ? "保存学习意向" : "收藏活动", q ? "me" : "put" + key),
+          );
+        }
+      }
+      function act(k) {
+        let i = Number(k.slice(-1));
+        if (k in routes || k === "me") return go(k);
+        if (k === "close") return box.close();
+        if (k.startsWith("role")) {
+          state.role = i;
+          save();
+          filter = i === 2 ? "家属可享" : "全部";
+          render();
+          return;
+        }
+        if (k.startsWith("cat")) {
+          let t = $('[data-do="' + k + '"]');
+          filter = t.textContent;
+          let offset = t.parentElement.scrollLeft;
+          render();
+          $(".tabs").scrollLeft = offset;
+          return;
+        }
+        if (k === "family") return go("life");
+        if (k === "reset") {
+          jobFilter = ["不限", "不限", "不限"];
+          render();
+          return;
+        }
+        if (k === "wish")
+          return modal(
+            "求职意向",
+            info("确认你希望的职务、船型和最早可出发时间。") + form("wish", jobFields(), "保存到本机"),
+          );
+        if (k === "partner")
+          return modal(
+            "合作意向登记",
+            form(
+              "partner",
+              info("商家可为船员和家人提供专属服务。协会支持需另行取得正式授权，体验版未签约。") +
+                select("合作类型", "kind", ["生活服务商家", "船东或船管公司", "培训机构", "协会或社会组织"]) +
+                '<label>机构简称<input name="org" maxlength="24" required placeholder="可使用模拟名称"></label><label>合作方案<textarea name="idea" required maxlength="120" placeholder="服务城市、服务内容与适用人群"></textarea></label><small>仅保存为本地草稿，不会提交审核。</small>',
+              "保存合作草稿",
+            ),
+          );
+        if (k === "about")
+          return modal(
+            "关于海申",
+            info(
+              "这是海申在线体验版。岗位、收入、权益及活动均为示例。未接入认证、收款、协会或第三方商家。\n\n所有记录仅保存在本机浏览器，清除网站数据后会丢失。请勿输入身份证件和联系方式。",
+            ) + btn("知道了", "close"),
+          );
+        if (k.startsWith("put")) {
+          let id = k.slice(3),
+            [t, a, d, p] = id.startsWith("job") ? positions[i] : id.startsWith("path") ? paths[i] : groups[i];
+          return record(
+            id,
+            t + (id.startsWith("job") ? " · " + a : ""),
+            id.startsWith("job") ? p + " · " + d + " 天后上船" : a,
+          );
+        }
+        if (/^(deal|job|path|group)\d$/.test(k)) return detail(k, i);
+        if (k.startsWith("draft")) {
+          let q = state.items.find((q) => q.id === k);
+          return modal(esc(q.name), info(esc(q.memo)) + btn("关闭", "close", "soft"));
+        }
+        if (k === "calc") calc();
+        if (k === "guide") guide();
+        if (k === "profile") profile();
+      }
+      document.addEventListener("click", (e) => {
+        let b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.go) go(b.dataset.go);
+        if (b.dataset.do) act(b.dataset.do);
+      });
+      document.addEventListener("change", (e) => {
+        if (e.target.closest("#filter")) {
+          jobFilter = [...$("#filter").querySelectorAll("select")].map((x) => x.value);
+          $("#matches").innerHTML = matches();
+        }
+      });
+      document.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let f = e.target,
+          d = Object.fromEntries(new FormData(f));
+        if (f.id === "numbers") {
+          state.calc = Object.values(d).map(Number);
+          record("calc", "我的首年收支测算", $("#net b").textContent + " " + $("#net strong").textContent);
+        }
+        if (f.id === "wish") {
+          jobFilter = Object.values(d);
+          record("wish", "求职意向", jobFilter.join(" · "));
+        }
+        if (f.id === "redeem") {
+          let [t, k, a, o] = services[d.idx];
+          record("deal" + d.idx, t, d.who + " · " + o + " · 仅供体验");
+        }
+        if (f.id === "partner") record("draft" + Date.now(), d.org + " · 合作草稿", d.kind + " · " + d.idea);
+        if (f.id === "profile") {
+          state.name = d.name.trim() || "访客";
+          state.city = d.city.trim();
+          state.role = roles.indexOf(d.role);
+          state.interest = d.interest;
+          save();
+          go("me");
+        }
+      });
+      render();
+    </script>
+  </body>
+</html>
+
+<!-- Lucide icons
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
